@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LASAI: Inferencia Causal y Double Machine Learning</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold gradient-text">LASAI Conference</h1>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-gray-700 hover:text-purple-600 transition">Inicio</a>
+                    <a href="#abstract" class="text-gray-700 hover:text-purple-600 transition">Resumen</a>
+                    <a href="#introduccion" class="text-gray-700 hover:text-purple-600 transition">Introducción</a>
+                    <a href="#fundamentos" class="text-gray-700 hover:text-purple-600 transition">Fundamentos</a>
+                    <a href="#dml" class="text-gray-700 hover:text-purple-600 transition">Double ML</a>
+                    <a href="#conclusiones" class="text-gray-700 hover:text-purple-600 transition">Conclusiones</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="pt-32 pb-20 px-4 bg-gradient-to-br from-purple-600 via-purple-700 to-indigo-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center text-white fade-in-up">
+                <div class="float-animation inline-block mb-8">
+                    <svg class="w-24 h-24 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                        </path>
+                    </svg>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6">Inferencia Causal</h1>
+                <p class="text-2xl md:text-3xl mb-4">y Double Machine Learning</p>
+                <p class="text-xl text-purple-200 mb-8 max-w-3xl mx-auto">Resumen de Conferencia sobre Causal Machine
+                    Learning y Estimación de Efectos de Tratamiento</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
+                        <p class="text-sm font-semibold">👩‍🔬 Dra. Maresa Schröder</p>
+                        <p class="text-xs text-purple-200">Universidad de Munich</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full">
+                        <p class="text-sm font-semibold">📅 Octubre 30, 2025</p>
+                        <p class="text-xs text-purple-200">UNMSM - FISI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Abstract -->
+    <section id="abstract" class="py-20 px-4 bg-white">
+        <div class="max-w-5xl mx-auto">
+            <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-2xl p-8 md:p-12 shadow-xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-6">📄 Resumen Ejecutivo</h2>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    Este documento presenta un resumen exhaustivo de la conferencia sobre <span
+                        class="font-semibold text-purple-600">Inferencia Causal y Double Machine Learning</span>,
+                    impartida por Maresa Schröder, doctoranda de la Universidad de Munich especializada en Causal
+                    Machine Learning.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    La conferencia establece la distinción fundamental entre asociación y causalidad, presentando el
+                    marco de la <span class="font-semibold text-purple-600">Escalera de Causalidad de Judea Pearl</span>
+                    y los supuestos críticos necesarios para la identificación causal.
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    Se detalla el enfoque <span class="font-semibold text-purple-600">Double Machine Learning
+                        (DML)</span> como herramienta moderna para la estimación robusta y flexible de efectos de
+                    tratamiento heterogéneos (KATE), permitiendo la personalización de decisiones e intervenciones
+                    basadas en evidencia causal.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introducción -->
+    <section id="introduccion" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">1. Introducción</h2>
+
+            <div class="bg-white rounded-2xl shadow-lg p-8 hover:shadow-2xl transition-shadow duration-300 mb-8">
+                <div class="flex items-center mb-6">
+                    <div
+                        class="bg-purple-500 text-white rounded-full w-16 h-16 flex items-center justify-center text-3xl mr-4">
+                        👩‍🔬
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-800">Maresa Schröder</h3>
+                        <p class="text-purple-600">Doctoranda, Universidad de Munich</p>
+                    </div>
+                </div>
+                <div class="ml-20">
+                    <p class="text-gray-700 mb-6">
+                        Especialista en <strong>Causal Machine Learning</strong>, finalizando su investigación centrada
+                        en la estimación fiable del efecto de tratamiento, aspectos de robustez, cuantificación de la
+                        incertidumbre, y Machine Learning bajo restricciones.
+                    </p>
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-purple-800 mb-2">📚 Publicaciones Destacadas</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• NeurIPS</li>
+                                <li>• ICML</li>
+                                <li>• ICLR</li>
+                            </ul>
+                        </div>
+                        <div class="bg-indigo-50 p-4 rounded-lg">
+                            <h4 class="font-semibold text-indigo-800 mb-2">🏢 Experiencia Profesional</h4>
+                            <ul class="text-sm text-gray-700 space-y-1">
+                                <li>• Cornell Tech (Nueva York)</li>
+                                <li>• Netflix</li>
+                                <li>• Fraunhofer Institute (Alemania)</li>
+                                <li>• Intelligent Robotics Lab (Reino Unido)</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h4 class="font-semibold text-gray-800 mb-3">🔬 Áreas de Investigación:</h4>
+                    <ul class="space-y-2 text-gray-700">
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2">•</span>
+                            <span>Estimación fiable del efecto de tratamiento</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2">•</span>
+                            <span>Robustez y cuantificación de la incertidumbre</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2">•</span>
+                            <span>Machine Learning bajo restricciones</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-purple-500 mr-2">•</span>
+                            <span>Inferencia causal para redes (colaboración con Cornell Tech, Netflix y laboratorios
+                                nacionales de EE.UU.)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-amber-50 to-orange-50 p-8 rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">🎯 Enfoque Central de la Disciplina</h3>
+                <p class="text-lg text-gray-700 mb-6">
+                    Esta disciplina emergente aborda problemas fundamentalmente diferentes al Machine Learning
+                    tradicional: no se limita a la predicción, sino que se enfoca en la <strong
+                        class="text-purple-600">toma de decisiones e intervención</strong>.
+                </p>
+                <div class="grid md:grid-cols-2 gap-4 mt-6">
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-orange-500">
+                        <p class="font-semibold text-gray-800 mb-2">❌ ML Tradicional</p>
+                        <p class="text-sm text-gray-600">"¿Qué es probable que ocurra?"</p>
+                        <p class="text-xs text-gray-500 mt-2">Pregunta de predicción</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg border-l-4 border-green-500">
+                        <p class="font-semibold text-gray-800 mb-2">✅ Causal ML</p>
+                        <p class="text-sm text-gray-600">"¿Qué pasará si...?"</p>
+                        <p class="text-xs text-gray-500 mt-2">Pregunta de intervención</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fundamentos -->
+    <section id="fundamentos" class="py-20 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">2. Fundamentos de la Inferencia
+                Causal</h2>
+
+            <!-- 2.1 Causalidad vs Asociación -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">2.1 Causalidad versus Asociación</h3>
+                <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg mb-6">
+                    <p class="text-xl font-bold text-red-800 mb-2">⚠️ Principio Fundamental</p>
+                    <p class="text-lg text-gray-700">La asociación NO es causalidad</p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="font-semibold text-gray-800 mb-4">📊 Ejemplo Ilustrativo: Correlaciones Espurias</h4>
+                    <p class="text-gray-700 mb-4">
+                        Correlación entre el uso de zapatos y el dolor de cabeza, siendo la <strong
+                            class="text-purple-600">cerveza</strong> el verdadero factor de confusión o
+                        <em>confounder</em>.
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg">
+                        <p class="font-semibold text-purple-800 mb-2">¿Por qué es crítica esta distinción?</p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>• Las correlaciones pueden ser engañosas y llevar a decisiones erróneas</li>
+                            <li>• Los factores de confusión pueden crear la ilusión de relaciones causales</li>
+                            <li>• La identificación correcta de relaciones causales requiere metodologías específicas
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.2 ML Tradicional vs Causal ML -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">2.2 Machine Learning Tradicional vs. Causal Machine
+                    Learning</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl mb-4">🔮</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">ML Tradicional: Predicción</h4>
+                        <p class="text-gray-700 mb-4">Se centra en la predicción basada en patrones observados en datos
+                            históricos.</p>
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm text-gray-600"><strong>Ejemplo:</strong> ¿Cuál es la probabilidad de que
+                                un paciente sobreviva en tres días basándose en datos históricos si nunca tomó la
+                                medicación?</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl shadow-lg">
+                        <div class="text-4xl mb-4">🎯</div>
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Causal ML: Intervención</h4>
+                        <p class="text-gray-700 mb-4">Se centra en la toma de decisiones e intervenciones.</p>
+                        <div class="bg-white p-3 rounded-lg">
+                            <p class="text-sm text-gray-600"><strong>Ejemplo:</strong> ¿Qué pasará si ese paciente
+                                comienza a tomar la medicación ahora?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.3 Problema Fundamental -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">2.3 El Problema Fundamental de la Inferencia Causal
+                </h3>
+                <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-lg mb-6">
+                    <p class="text-lg text-gray-800 mb-3">
+                        El objetivo central es determinar el <strong>efecto de tratamiento (treatment effect)</strong>,
+                        definido como la diferencia entre resultados potenciales (potential outcomes): mundos paralelos
+                        hipotéticos con y sin tratamiento (Y₁ y Y₀).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h4 class="text-xl font-bold text-red-700 mb-4">⛔ El Efecto Causal Individual (ITE)</h4>
+                    <div class="bg-red-50 p-4 rounded-lg mb-4">
+                        <p class="font-semibold text-red-800 mb-2">Problema Fundamental:</p>
+                        <p class="text-gray-700">
+                            El efecto causal individual (Individual Treatment Effect - ITE) <strong>nunca se puede
+                                observar ni identificar estadísticamente</strong> para una persona específica.
+                        </p>
+                    </div>
+                    <p class="font-semibold text-gray-800 mb-2">Razón:</p>
+                    <ul class="space-y-2 text-gray-700 ml-4">
+                        <li>• Solo observamos el resultado <strong>factual</strong> (el que realmente ocurrió)</li>
+                        <li>• El otro resultado es el resultado <strong>contrafactual</strong> (el que habría ocurrido
+                            en el escenario alternativo)</li>
+                        <li>• Es imposible observar ambos resultados para el mismo individuo simultáneamente</li>
+                    </ul>
+                    <div class="bg-blue-50 p-4 rounded-lg mt-4">
+                        <p class="text-blue-800"><strong>Consecuencia:</strong> Por esta razón fundamental, solo podemos
+                            identificar promedios o efectos agregados.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.4 Escalera de Causalidad -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">2.4 La Escalera de Causalidad de Judea Pearl</h3>
+                <p class="text-gray-700 mb-6">Marco conceptual organizado en tres niveles jerárquicos de razonamiento
+                    causal:</p>
+
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-3">
+                            <div
+                                class="bg-white text-green-600 rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                                1</div>
+                            <h4 class="text-2xl font-bold">Nivel 1: Asociación</h4>
+                        </div>
+                        <p class="text-green-100 mb-2"><strong>Ver y observar</strong> (lo que hace el Machine Learning
+                            normal)</p>
+                        <p class="text-white"><em>Preguntas típicas: ¿Cómo se relacionan dos variables? ¿Cuál es la
+                                correlación?</em></p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-3">
+                            <div
+                                class="bg-white text-blue-600 rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                                2</div>
+                            <h4 class="text-2xl font-bold">Nivel 2: Intervención</h4>
+                        </div>
+                        <p class="text-blue-100 mb-2"><strong>Hacer e intervenir</strong></p>
+                        <p class="text-white"><em>Preguntas típicas: ¿Qué pasa si hago algo? (Ej. ¿Qué pasará si tomo
+                                aspirina?)</em></p>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center mb-3">
+                            <div
+                                class="bg-white text-purple-600 rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                                3</div>
+                            <h4 class="text-2xl font-bold">Nivel 3: Contrafactual</h4>
+                        </div>
+                        <p class="text-purple-100 mb-2"><strong>Imaginar y retrospección</strong></p>
+                        <p class="text-white"><em>Preguntas típicas: ¿Por qué pasó algo? (Ej. ¿Fue la aspirina lo que
+                                alivió mi dolor de cabeza esa mañana?)</em></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.5 ATE y RCTs -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">2.5 Identificación del Efecto Promedio de Tratamiento
+                    (ATE)</h3>
+
+                <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+                    <p class="text-lg text-gray-700 mb-4">
+                        El <strong>Average Treatment Effect (ATE)</strong> es el efecto promedio sobre toda la
+                        población. La forma ideal de estimarlo son los <strong>Ensayos Controlados Aleatorios
+                            (RCTs)</strong>.
+                    </p>
+
+                    <h4 class="text-xl font-bold text-green-700 mb-4">✅ Ensayos Controlados Aleatorios (RCTs)</h4>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold text-green-800 mb-2">Ventajas</p>
+                            <ul class="space-y-1 text-sm text-gray-700">
+                                <li>• El tratamiento se asigna aleatoriamente</li>
+                                <li>• Los factores de confusión afectan a todos los grupos por igual</li>
+                                <li>• La cantidad causal es igual a la cantidad estadística</li>
+                                <li>• Se logra la identificación perfecta del efecto causal</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold text-red-800 mb-2">Limitaciones</p>
+                            <ul class="space-y-1 text-sm text-gray-700">
+                                <li>• <strong>Imposibles:</strong> No se puede intervenir en el pasado</li>
+                                <li>• <strong>Poco éticos:</strong> Negar tratamiento médico a un grupo de control</li>
+                                <li>• <strong>Inviables o costosos:</strong> Requieren recursos significativos y tiempo
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg">
+                    <p class="font-semibold text-blue-800 mb-2">💡 Solución para Datos Observacionales</p>
+                    <p class="text-gray-700">
+                        Ajustar los factores de confusión X para bloquear las rutas de asociación espuria y aproximar
+                        las condiciones de un RCT.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2.6 Supuestos Críticos -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">2.6 Supuestos Críticos para la Identificación Causal
+                </h3>
+                <p class="text-gray-700 mb-6">
+                    Para que la identificación causal funcione correctamente, se requieren tres supuestos fundamentales
+                    que <strong class="text-red-600">no son verificables con los datos</strong>:
+                </p>
+
+                <div class="space-y-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-shadow">
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="bg-blue-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                                1</div>
+                            <h4 class="text-xl font-bold text-gray-800">Consistency (Consistencia)</h4>
+                        </div>
+                        <p class="text-gray-700 mb-3">
+                            Conecta los mundos hipotéticos con el mundo observado, asegurando que el resultado observado
+                            sea igual al resultado potencial bajo esa intervención específica.
+                        </p>
+                        <div class="bg-blue-50 p-3 rounded-lg font-mono text-center">
+                            Si T = t, entonces Y = Y<sub>t</sub>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-shadow">
+                        <div class="flex items-center mb-4">
+                            <div
+                                class="bg-green-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                                2</div>
+                            <h4 class="text-xl font-bold text-gray-800">Positivity (Positividad)</h4>
+                        </div>
+                        <p class="text-gray-700 mb-3">
+                            Debe existir una probabilidad distinta de cero (ε) para recibir o no recibir el tratamiento
+                            para todos los valores de las covariables.
+                        </p>
+                        <div class="bg-green-50 p-3 rounded-lg font-mono text-center mb-3">
+                            0 < P(T=t|X=x) < 1 para todo x </div>
+                                <p class="text-sm text-gray-600">Crucial para evitar la división por cero en las
+                                    fórmulas estadísticas de ajuste.</p>
+                        </div>
+
+                        <div
+                            class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-shadow border-2 border-purple-300">
+                            <div class="flex items-center mb-4">
+                                <div
+                                    class="bg-purple-500 text-white rounded-full w-12 h-12 flex items-center justify-center text-xl font-bold mr-4">
+                                    3</div>
+                                <h4 class="text-xl font-bold text-gray-800">Exchangeability (Intercambiabilidad)</h4>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg mb-3">
+                                <p class="font-semibold text-purple-800 mb-2">⭐ Este es el supuesto más crítico y
+                                    difícil de satisfacer</p>
+                            </div>
+                            <p class="text-gray-700 mb-3">
+                                No deben existir factores de confusión no observados (<em>unobserved confounders</em>),
+                                lo que requiere que el grafo causal sea correcto.
+                            </p>
+                            <p class="text-gray-700">
+                                Se necesita un <strong>conocimiento profundo del dominio</strong> (como consultar con
+                                expertos médicos en el campo de la salud) para asegurar que se observan todos los
+                                confounders.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.7 DoWhy -->
+                <div class="mb-12">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">2.7 Marco de Estimación y Validación: DoWhy</h3>
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <p class="text-gray-700 mb-6">Marco estructurado de cuatro pasos utilizando la librería Python
+                            <strong class="text-purple-600">DoWhy</strong>:</p>
+
+                        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div class="bg-purple-50 p-4 rounded-lg text-center">
+                                <div class="text-3xl mb-2">1️⃣</div>
+                                <p class="font-semibold text-gray-800 mb-2">Definir</p>
+                                <p class="text-sm text-gray-600">Cantidad causal (ATE, CATE, etc.)</p>
+                            </div>
+                            <div class="bg-blue-50 p-4 rounded-lg text-center">
+                                <div class="text-3xl mb-2">2️⃣</div>
+                                <p class="font-semibold text-gray-800 mb-2">Construir</p>
+                                <p class="text-sm text-gray-600">Grafo causal y chequear supuestos</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg text-center">
+                                <div class="text-3xl mb-2">3️⃣</div>
+                                <p class="font-semibold text-gray-800 mb-2">Estimar</p>
+                                <p class="text-sm text-gray-600">Efecto usando ML (regresión lineal, propensity score
+                                    matching)</p>
+                            </div>
+                            <div class="bg-orange-50 p-4 rounded-lg text-center">
+                                <div class="text-3xl mb-2">4️⃣</div>
+                                <p class="font-semibold text-gray-800 mb-2">Validar</p>
+                                <p class="text-sm text-gray-600">Pruebas de refutación (refutation checks)</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-lg">
+                            <h4 class="font-bold text-amber-800 mb-3">📋 Estudio de Caso: Desarrollo Cognitivo de
+                                Infantes</h4>
+                            <p class="text-gray-700 mb-3">En un estudio con datos sobre el desarrollo cognitivo de
+                                infantes, se aplicaron pruebas de robustez:</p>
+                            <ul class="space-y-2 text-gray-700">
+                                <li>• El <em>unobserved confounder check</em> mostró que la estimación del efecto era
+                                    poco robusta</li>
+                                <li>• El efecto cambiaba drásticamente incluso con una pequeña fuerza de un confounder
+                                    no observado</li>
+                                <li>• Esto subraya la importancia crítica de construir el grafo causal correctamente con
+                                    conocimiento del dominio</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Double Machine Learning -->
+    <section id="dml" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16 gradient-text">3. Heterogeneidad y Double
+                Machine Learning</h2>
+
+            <!-- 3.1 CATE y KATE -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">3.1 El Efecto Individualizado: CATE y KATE</h3>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-lg mb-6">
+                        <p class="text-lg text-gray-800">
+                            El <strong>ATE (Average Treatment Effect)</strong> oculta la heterogeneidad presente en la
+                            población.
+                            Para la <strong class="text-purple-600">personalización</strong> (saber a quién dirigir el
+                            tratamiento de manera óptima),
+                            se necesita el <strong>Conditional Average Treatment Effect (CATE)</strong>.
+                        </p>
+                    </div>
+
+                    <h4 class="text-xl font-bold text-gray-800 mb-4">CATE: Efecto Promedio Condicional</h4>
+                    <p class="text-gray-700 mb-3">
+                        El CATE es la diferencia de resultados potenciales condicionada a un conjunto de covariables X:
+                    </p>
+                    <div class="bg-purple-50 p-4 rounded-lg font-mono text-center text-lg mb-4">
+                        CATE(x) = E[Y₁ − Y₀|X = x]
+                    </div>
+                    <p class="text-sm text-gray-600">
+                        También se conoce como <strong>KATE</strong> en algunos contextos (aunque técnicamente KATE
+                        puede referirse a la estimación del CATE usando un kernel específico).
+                    </p>
+                </div>
+            </div>
+
+            <!-- 3.2 Marco DML -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">3.2 El Marco Double Machine Learning (DML)</h3>
+                <div class="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 shadow-xl mb-6">
+                    <p class="text-lg text-gray-800 mb-4">
+                        DML es un enfoque robusto y flexible para la estimación de CATE/KATE, basado en la propiedad de
+                        <strong class="text-purple-600">ortogonalidad de Neyman</strong> (Neyman orthogonality).
+                    </p>
+                </div>
+
+                <h4 class="text-2xl font-bold text-gray-800 mb-6">🏗️ Proceso del DML</h4>
+                <div class="space-y-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500">
+                        <h5 class="text-xl font-bold text-blue-700 mb-4">Primera Etapa: Regresiones de Funciones
+                            Molestas</h5>
+                        <p class="text-gray-700 mb-4">
+                            Se usan modelos de Machine Learning para estimar las "funciones molestas" (<em>nuisance
+                                functions</em>):
+                        </p>
+                        <ul class="space-y-2 text-gray-700 ml-4">
+                            <li>• Modelo para predecir el resultado Y dado X</li>
+                            <li>• Modelo para predecir el tratamiento T dado X (propensity score)</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500">
+                        <h5 class="text-xl font-bold text-green-700 mb-4">Segunda Etapa: Regresión sobre Residuos</h5>
+                        <p class="text-gray-700 mb-4">
+                            Se realiza una regresión sobre los residuos para <strong>partializar o eliminar</strong> el
+                            efecto de las covariables X y obtener el efecto de tratamiento final.
+                        </p>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="text-green-800">
+                                <strong>✨ Ventaja clave:</strong> Esta segunda etapa es robusta a pequeñas
+                                perturbaciones en la primera etapa gracias a la ortogonalidad de Neyman.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.3 Beneficios DML -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">3.3 Beneficios Clave del Double Machine Learning</h3>
+                <p class="text-gray-700 mb-6">DML ofrece varias ventajas importantes que lo convierten en el método de
+                    elección para la estimación causal moderna:</p>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="text-3xl mr-3">🎨</div>
+                            <h4 class="text-xl font-bold text-gray-800">1. Agnóstico al Modelo</h4>
+                        </div>
+                        <p class="text-gray-700 mb-3">Puede emplear cualquier modelo de Machine Learning en las etapas
+                            intermedias:</p>
+                        <ul class="text-sm text-gray-600 space-y-1 ml-4">
+                            <li>• Regresión logística</li>
+                            <li>• Gradient Boosting (XGBoost, LightGBM)</li>
+                            <li>• Random Forests</li>
+                            <li>• Redes neuronales</li>
+                            <li>• Modelos ensemblados</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="text-3xl mr-3">🛡️</div>
+                            <h4 class="text-xl font-bold text-gray-800">2. Robusto</h4>
+                        </div>
+                        <p class="text-gray-700 mb-3">
+                            Pequeñas perturbaciones (<em>small perturbations</em>) en las variables X o en la
+                            especificación de las funciones molestas no afectan significativamente la regresión final de
+                            la segunda etapa.
+                        </p>
+                        <div class="bg-purple-50 p-3 rounded-lg">
+                            <p class="text-sm text-purple-800">
+                                Esta robustez también ayuda a garantizar la <strong>privacidad</strong>, ya que pequeños
+                                cambios en los datos individuales no alteran sustancialmente las conclusiones.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="text-3xl mr-3">⚡</div>
+                            <h4 class="text-xl font-bold text-gray-800">3. Eficiente</h4>
+                        </div>
+                        <p class="text-gray-700">
+                            Converge mucho más rápido que la estimación no paramétrica tradicional, alcanzando la tasa
+                            de convergencia paramétrica <strong class="font-mono">√n</strong> incluso usando métodos no
+                            paramétricos en la primera etapa.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-all hover:-translate-y-2">
+                        <div class="flex items-center mb-4">
+                            <div class="text-3xl mr-3">🔧</div>
+                            <h4 class="text-xl font-bold text-gray-800">4. Flexible</h4>
+                        </div>
+                        <p class="text-gray-700 mb-3">Permite el diseño de <em>metalearners</em> para manejar tareas
+                            específicas:</p>
+                        <ul class="text-sm text-gray-600 space-y-1 ml-4">
+                            <li>• Corregir inestabilidades causadas por violaciones de Positivity (división por cero)
+                            </li>
+                            <li>• Trabajar con datos secuenciales o temporales</li>
+                            <li>• Incorporar restricciones específicas del dominio</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.4 Aplicaciones -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">3.4 Aplicaciones del CATE/KATE</h3>
+                <div class="space-y-6">
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="text-4xl mr-4">🏥</div>
+                            <h4 class="text-xl font-bold text-gray-800">Identificación de Subgrupos en Medicina</h4>
+                        </div>
+                        <p class="text-gray-700 mb-4">
+                            El CATE ajustado es útil para encontrar subgrupos (mediante clustering), especialmente en
+                            <strong class="text-purple-600">medicina personalizada</strong>:
+                        </p>
+                        <div class="grid md:grid-cols-3 gap-4">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-700">Identificar pacientes con ciertas expresiones genéticas
+                                    que se benefician más de un tratamiento específico</p>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-700">Optimizar la asignación de tratamientos costosos o con
+                                    efectos secundarios</p>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <p class="text-sm text-gray-700">Desarrollar políticas de tratamiento personalizadas
+                                    basadas en características del paciente</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl shadow-lg p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="text-4xl mr-4">⚙️</div>
+                            <h4 class="text-xl font-bold text-gray-800">Limitaciones en Sistemas Físicos</h4>
+                        </div>
+                        <p class="text-gray-700 mb-3">
+                            La metodología causal no es típicamente necesaria para máquinas físicas como bombas o
+                            motores, ya que:
+                        </p>
+                        <ul class="space-y-2 text-gray-600 ml-4">
+                            <li>• Si se conoce bien el proceso físico, los métodos de Machine Learning basados en la
+                                física (<em>Physics-Informed ML</em>) suelen ofrecer resultados más precisos</li>
+                            <li>• Las simulaciones físicas (ej. Simulink, COMSOL) pueden modelar el comportamiento
+                                causal directamente</li>
+                            <li>• Los principios físicos proporcionan el grafo causal de manera natural</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3.5 LLMs -->
+            <div class="mb-12">
+                <h3 class="text-3xl font-bold text-gray-800 mb-6">3.5 Descubrimiento Causal y Modelos de Lenguaje
+                    Grandes (LLMs)</h3>
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <p class="text-gray-700 mb-6">
+                        Existe mucha investigación activa sobre cómo incorporar el pensamiento causal en los Modelos de
+                        Lenguaje Grandes (LLMs). Sin embargo, se expresó <strong class="text-red-600">cautela
+                            significativa</strong> respecto al uso de LLMs para el descubrimiento causal.
+                    </p>
+
+                    <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg mb-6">
+                        <h4 class="text-xl font-bold text-red-800 mb-4">⚠️ Problemas con LLMs para Descubrimiento Causal
+                        </h4>
+                        <p class="text-gray-700 mb-4">
+                            Utilizar LLMs (como ChatGPT) para generar el diagrama causal (Descubrimiento Causal) es
+                            <strong>problemático</strong> porque:
+                        </p>
+                        <ul class="space-y-2 text-gray-700">
+                            <li>• Se pierden las <strong>garantías matemáticas</strong> necesarias para obtener
+                                estimaciones causales válidas y fiables</li>
+                            <li>• Los LLMs pueden generar grafos causales plausibles pero incorrectos</li>
+                            <li>• No hay forma de verificar la validez del grafo sin conocimiento del dominio</li>
+                            <li>• La fiabilidad de todo el análisis causal posterior depende críticamente de la
+                                corrección del grafo</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h4 class="text-xl font-bold text-purple-800 mb-3">💭 Posición de la Expositora</h4>
+                        <p class="text-gray-700 mb-3">
+                            Maresa expresó una preferencia clara por la <strong>fiabilidad matemática</strong> y declaró
+                            que no confiaría en un grafo causal generado por un LLM para análisis críticos.
+                        </p>
+                        <p class="text-lg font-semibold text-purple-700">
+                            El conocimiento del dominio de expertos humanos sigue siendo insustituible para la
+                            construcción de grafos causales válidos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conclusiones -->
+    <section id="conclusiones"
+        class="py-20 px-4 bg-gradient-to-br from-purple-900 via-indigo-900 to-blue-900 text-white">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">4. Conclusiones</h2>
+
+            <div class="space-y-8">
+                <!-- 4.1 Distinción Fundamental -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">🎯</span>
+                        4.1 Distinción Fundamental: Predicción vs. Intervención
+                    </h3>
+                    <p class="text-purple-100 mb-4">
+                        La conferencia de Maresa estableció que el Machine Learning Causal aborda una clase de problemas
+                        fundamentalmente diferente al ML tradicional: la <strong>toma de decisiones e
+                            intervención</strong>, no solo la predicción.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4 mt-4">
+                        <div class="bg-blue-500/30 p-4 rounded-lg">
+                            <p class="font-bold mb-2">ML Tradicional responde:</p>
+                            <p class="text-purple-100">"¿Qué es probable que ocurra?"</p>
+                        </div>
+                        <div class="bg-purple-500/30 p-4 rounded-lg">
+                            <p class="font-bold mb-2">ML Causal responde:</p>
+                            <p class="text-purple-100">"¿Qué pasará si intervengo de esta manera?"</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.2 Identificación Causal -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">🔍</span>
+                        4.2 Fiabilidad Basada en Identificación Causal Correcta
+                    </h3>
+                    <p class="text-purple-100 mb-4">
+                        La fiabilidad de las decisiones causales se basa en la <strong>correcta identificación
+                            causal</strong>,
+                        que depende de la aceptación de supuestos fuertes:
+                    </p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <p class="font-bold text-blue-300 mb-2">1. Consistency</p>
+                            <p class="text-sm text-purple-100">Conexión entre mundos potenciales y observados</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <p class="font-bold text-green-300 mb-2">2. Positivity</p>
+                            <p class="text-sm text-purple-100">Probabilidad no nula de recibir cualquier tratamiento</p>
+                        </div>
+                        <div class="bg-yellow-500/20 p-4 rounded-lg border border-yellow-400">
+                            <p class="font-bold text-yellow-200 mb-2">3. Exchangeability ⭐</p>
+                            <p class="text-sm text-purple-100">Ausencia de confounders no observados - <strong>EL MÁS
+                                    CRÍTICO</strong></p>
+                        </div>
+                    </div>
+                    <p class="text-purple-100 mt-4">
+                        El tercer supuesto es el más crítico y requiere conocimiento profundo del dominio para construir
+                        un grafo causal correcto.
+                    </p>
+                </div>
+
+                <!-- 4.3 DML -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">🚀</span>
+                        4.3 Double Machine Learning: Herramienta Moderna y Robusta
+                    </h3>
+                    <p class="text-purple-100 mb-4">
+                        El marco <strong>Double Machine Learning (DML)</strong> se presenta como la herramienta moderna
+                        y robusta
+                        para ir más allá del efecto promedio (ATE) y capturar la heterogeneidad mediante la estimación
+                        del CATE/KATE.
+                    </p>
+                    <div class="bg-white/5 p-4 rounded-lg mb-4">
+                        <p class="font-bold text-purple-200 mb-2">DML permite:</p>
+                        <ul class="space-y-1 text-purple-100 text-sm">
+                            <li>• La personalización de tratamientos y políticas</li>
+                            <li>• Integración de cualquier técnica avanzada de Machine Learning</li>
+                            <li>• Un marco estadístico sólido, agnóstico al modelo y eficiente</li>
+                            <li>• Robustez contra pequeñas perturbaciones</li>
+                            <li>• Convergencia rápida incluso con métodos no paramétricos</li>
+                        </ul>
+                    </div>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+                        <div class="bg-purple-500/20 p-4 rounded-lg text-center">
+                            <p class="text-2xl mb-2">🎨</p>
+                            <p class="font-bold text-purple-200">Agnóstico</p>
+                        </div>
+                        <div class="bg-blue-500/20 p-4 rounded-lg text-center">
+                            <p class="text-2xl mb-2">🛡️</p>
+                            <p class="font-bold text-blue-200">Robusto</p>
+                        </div>
+                        <div class="bg-green-500/20 p-4 rounded-lg text-center">
+                            <p class="text-2xl mb-2">⚡</p>
+                            <p class="font-bold text-green-200">Eficiente</p>
+                        </div>
+                        <div class="bg-yellow-500/20 p-4 rounded-lg text-center">
+                            <p class="text-2xl mb-2">🔧</p>
+                            <p class="font-bold text-yellow-200">Flexible</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.4 Confounders -->
+                <div class="bg-red-500/20 backdrop-blur-sm rounded-2xl p-8 border border-red-400/50">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">⚠️</span>
+                        4.4 El Desafío de los Confounders No Observados
+                    </h3>
+                    <p class="text-purple-100 mb-4">
+                        <strong>El mayor desafío y advertencia</strong> reside en la robustez contra los factores de
+                        confusión no observados:
+                    </p>
+                    <ul class="space-y-2 text-purple-100">
+                        <li>• La validez de los efectos causales obtenidos con DML (o cualquier método de inferencia
+                            causal) depende enteramente de la premisa de que <strong>no existe una ruta espuria no
+                                identificada</strong></li>
+                        <li>• Las pruebas de refutación (como el <em>unobserved confounder check</em>) pueden revelar la
+                            fragilidad de las estimaciones</li>
+                        <li>• El conocimiento del dominio es <strong>insustituible</strong> para garantizar que todos
+                            los confounders importantes están siendo considerados</li>
+                    </ul>
+                </div>
+
+                <!-- 4.5 LLMs -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 hover:bg-white/15 transition">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <span class="text-3xl mr-3">🤖</span>
+                        4.5 Limitaciones de las Tecnologías Emergentes
+                    </h3>
+                    <p class="text-purple-100 mb-4">Respecto a los <strong>Modelos de Lenguaje Grandes (LLMs)</strong>:
+                    </p>
+                    <ul class="space-y-2 text-purple-100">
+                        <li>✓ Existe investigación prometedora sobre la incorporación del pensamiento causal en LLMs
+                        </li>
+                        <li>✗ Sin embargo, los LLMs aún no pueden ofrecer garantías fiables para el descubrimiento
+                            causal</li>
+                        <li>✗ La generación automática de grafos causales por LLMs carece de las garantías matemáticas
+                            necesarias</li>
+                        <li>✓ El conocimiento experto humano del dominio sigue siendo esencial</li>
+                    </ul>
+                </div>
+
+                <!-- 4.6 Perspectiva Final -->
+                <div
+                    class="bg-gradient-to-r from-yellow-500/20 to-orange-500/20 backdrop-blur-sm rounded-2xl p-8 border border-yellow-500/30">
+                    <h3 class="text-2xl font-bold mb-4 text-center flex items-center justify-center">
+                        <span class="text-3xl mr-3">🌟</span>
+                        4.6 Perspectiva Final
+                    </h3>
+                    <p class="text-lg text-purple-100 mb-4">
+                        La inferencia causal y el Double Machine Learning representan un <strong>avance
+                            fundamental</strong>
+                        en nuestra capacidad para tomar decisiones basadas en evidencia. Sin embargo, su aplicación
+                        exitosa requiere:
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-4 mt-6">
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <p class="font-bold text-yellow-200 mb-2">1. Reconocimiento de supuestos</p>
+                            <p class="text-sm text-purple-100">Reconocimiento de los supuestos subyacentes</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <p class="font-bold text-yellow-200 mb-2">2. Colaboración con expertos</p>
+                            <p class="text-sm text-purple-100">Colaboración estrecha con expertos del dominio</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <p class="font-bold text-yellow-200 mb-2">3. Validación rigurosa</p>
+                            <p class="text-sm text-purple-100">Validación rigurosa de las estimaciones</p>
+                        </div>
+                        <div class="bg-white/5 p-4 rounded-lg">
+                            <p class="font-bold text-yellow-200 mb-2">4. Humildad metodológica</p>
+                            <p class="text-sm text-purple-100">Humildad respecto a las limitaciones inherentes de los
+                                datos observacionales</p>
+                        </div>
+                    </div>
+                    <p class="text-xl font-bold text-center mt-8 text-yellow-200">
+                        La promesa del Causal Machine Learning es enorme, pero su realización depende de una aplicación
+                        cuidadosa, informada y crítica de sus métodos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <!-- University Info -->
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold text-purple-400 mb-2">Universidad Nacional Mayor de San Marcos</h3>
+                <p class="text-lg text-gray-300">Facultad de Ingeniería de Sistemas e Informática</p>
+            </div>
+
+            <!-- Team Members -->
+            <div class="mb-8">
+                <h4 class="text-xl font-bold text-center mb-6 text-purple-300">Grupo 1 - Integrantes</h4>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 max-w-5xl mx-auto">
+                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition">
+                        <div class="text-3xl mb-2">👨‍💻</div>
+                        <p class="font-semibold text-gray-200">Aldair Alejandro</p>
+                        <p class="text-sm text-gray-400">Rivera Llancari</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition">
+                        <div class="text-3xl mb-2">👨‍💻</div>
+                        <p class="font-semibold text-gray-200">Cristhian Anthony</p>
+                        <p class="text-sm text-gray-400">Torres Tineo</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition">
+                        <div class="text-3xl mb-2">👩‍💻</div>
+                        <p class="font-semibold text-gray-200">Eva María Florisa</p>
+                        <p class="text-sm text-gray-400">Bayes Enriquez</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg text-center hover:bg-gray-700 transition">
+                        <div class="text-3xl mb-2">👨‍💻</div>
+                        <p class="font-semibold text-gray-200">José Manuel</p>
+                        <p class="text-sm text-gray-400">Sernaque Cobeñas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conference Info -->
+            <div class="border-t border-gray-700 pt-8 text-center">
+                <div class="bg-gray-800 p-6 rounded-lg max-w-3xl mx-auto mb-6">
+                    <p class="text-gray-300 mb-2">
+                        <strong class="text-purple-400">Expositora:</strong> Dra. Maresa Schröder
+                    </p>
+                    <p class="text-gray-300 mb-2">
+                        <strong class="text-purple-400">Afiliación:</strong> Universidad de Munich - Doctoranda en
+                        Causal Machine Learning
+                    </p>
+                    <p class="text-gray-300">
+                        <strong class="text-purple-400">Conferencia:</strong> LASAI - Inferencia Causal y Double Machine
+                        Learning
+                    </p>
+                </div>
+                <p class="text-gray-400 mb-2">&copy; 2025 LASAI - Universidad Nacional Mayor de San Marcos</p>
+                <p class="text-gray-500 text-sm">Inferencia Causal y Double Machine Learning</p>
+                <p class="text-gray-600 text-xs mt-2">Octubre 30, 2025</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
